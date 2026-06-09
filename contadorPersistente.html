@@ -1,0 +1,68 @@
+<!doctype html>
+<html class="no-js" lang="">
+  <head>
+    <meta charset="utf-8" />
+    <title>Ejercicios LocalStorage con ChatGpt</title>
+    <meta name="description" content="Ejercicios LocalStorage con ChatGpt" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta property="og:title" content="" />
+    <meta property="og:type" content="" />
+    <meta property="og:url" content="" />
+    <meta property="og:image" content="" />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon.png" />
+
+    <link rel="stylesheet" href="css/normalize.css" />
+    <link rel="stylesheet" href="css/style.css" />
+
+    <link rel="manifest" href="site.webmanifest" />
+    <meta name="theme-color" content="#fafafa" />
+  </head>
+
+  <body>
+    <h2>Contador Persistente</h2>
+
+    <ul>
+      <li><a href="index.html">Volver Atras</a></li>
+    </ul>
+    <hr />
+
+    <p id="contador">0</p>
+    <button id="sumar">+1</button>
+    <button id="restar">-1</button>
+    <button id="resetear">Reset</button>
+
+    <script>
+      const contador = document.querySelector("#contador");
+      const botonSumar = document.querySelector("#sumar");
+      const botonRestar = document.querySelector("#restar");
+      const botonResetear = document.querySelector("#resetear");
+
+      let contadorGuardado = localStorage.getItem("contador");
+      if (contadorGuardado != null) {
+        contador.textContent = contadorGuardado;
+      }
+      botonSumar.addEventListener("click", () => {
+        let contadorActual = parseInt(contador.textContent);
+        contadorActual += 1;
+        contador.textContent = contadorActual;
+        localStorage.setItem("contador", contadorActual);
+      });
+
+      botonRestar.addEventListener("click", () => {
+        let contadorActual = parseInt(contador.textContent);
+        contadorActual -= 1;
+        contador.textContent = contadorActual;
+        localStorage.setItem("contador", contadorActual);
+      });
+
+      botonResetear.addEventListener("click", () => {
+        contador.textContent = 0;
+        localStorage.setItem("contador", 0);
+      });
+    </script>
+  </body>
+</html>
